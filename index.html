@@ -1547,7 +1547,14 @@
         const p = JSON.parse(raw);
         if (p && Array.isArray(p.members) && p.members.length) {
           const base = defaultState();
-          return { ...base, ...p, settings: { ...base.settings, ...(p.settings || {}) } };
+          const nowDt = new Date();
+          return {
+            ...base, ...p,
+            selectedDate: getTodayISO(),
+            rekapYear: nowDt.getFullYear(),
+            rekapMonth: nowDt.getMonth(),
+            settings: { ...base.settings, ...(p.settings || {}) }
+          };
         }
       }
     } catch (e) {}
@@ -2477,9 +2484,7 @@
       }
       const jTot = counts.mushalla+counts.masbuk+counts.lain, cTot = jTot+counts.sendiri;
       body.innerHTML = tabs + `
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;">
-          <button class="cnt-btn" id="bkPrevM" type="button">‹</button><span style="font-weight:800;">${MONTH_NAMES[m]} ${y}</span><button class="cnt-btn" id="bkNextM" type="button">›</button>
-        </div>
+        ${renderRekapMonthBar(y, m, "bk")}
         <div style="background:#192647;border:1px solid rgba(232,190,94,0.32);color:#F4F6FA;border-radius:13px;padding:11px 13px;margin-bottom:9px;">
           <div style="font-size:1.35em;font-weight:800;">${jTot} <span style="font-size:0.55em;font-weight:500;">dari ${cTot} berjamaah ${cTot?`(${Math.round(jTot/cTot*100)}%)`:""}</span></div>
           <div class="dist-bar">${cTot?["mushalla","masbuk","lain","sendiri"].map(k=>counts[k]>0?`<div style="width:${counts[k]/cTot*100}%;background:${STATUS_META[k].fill};"></div>`:"").join(""):""}</div>
@@ -2495,8 +2500,7 @@
             ${PRAYERS.map(p=>{const k=`${r.iso}|${p.key}`;return `<td><button type="button" class="rekap-cell-btn ${batchSet.has(k)?"batch-sel":""}" data-bk-cell="${k}">${miniArchSVG(r.rec[p.key]||"")}</button></td>`;}).join("")}
             <td style="font-size:0.74em;font-weight:700;">${r.sTot||"–"}</td></tr>`).join("")}
         </tbody></table></div>`;
-      body.querySelector("#bkPrevM").addEventListener("click",()=>{state.rekapMonth--;if(state.rekapMonth<0){state.rekapMonth=11;state.rekapYear--;}saveState();renderBalaiModal();});
-      body.querySelector("#bkNextM").addEventListener("click",()=>{state.rekapMonth++;if(state.rekapMonth>11){state.rekapMonth=0;state.rekapYear++;}saveState();renderBalaiModal();});
+      wireRekapMonthBar(body, "bk", renderBalaiModal);
       body.querySelector("#bkBatchToggle").addEventListener("click",()=>{batchMode=!batchMode;if(!batchMode)batchSet.clear();renderBalaiModal();});
       const bsv = body.querySelector("#bkBatchSave");
       if (bsv) bsv.addEventListener("click",()=>{const st=body.querySelector("#bkBatchStatus").value;batchSet.forEach(k=>{const[iso,pk]=k.split("|");if(!member.records[iso])member.records[iso]={};if(st==="clear")delete member.records[iso][pk];else member.records[iso][pk]=st;});batchSet.clear();batchMode=false;saveState();renderHUD();renderBalaiModal();showToast("Rekap massal disimpan");});
@@ -2945,6 +2949,72 @@
       if (inp.value) { state.selectedDate = inp.value; saveState(); onChange(); }
     });
     if (tBtn) tBtn.addEventListener("click", () => { state.selectedDate = getTodayISO(); saveState(); onChange(); });
+  }
+
+
+  function renderRekapMonthBar(y, m, prefix) {
+    const now = new Date();
+    const curY = now.getFullYear(), curM = now.getMonth();
+    const isCur = (y === curY && m === curM);
+    const valYM = `${y}-${String(m+1).padStart(2,"0")}`;
+    return `
+      <div class="date-picker-bar ${isCur ? "" : "is-past"}" style="margin-bottom:8px;">
+        <button class="cnt-btn" id="${prefix}PrevM" type="button" aria-label="Bulan sebelumnya">‹</button>
+        <label class="dp-center" title="Ketuk untuk memilih bulan &amp; tahun">
+          <input type="month" class="dp-input" id="${prefix}MonthInput" value="${valYM}" aria-label="Pilih bulan dan tahun rekap">
+          <span class="dp-label">${MONTH_NAMES[m]} ${y} <span style="color:#F5D37F;font-size:0.9em;">▾</span></span>
+          <span class="dp-sub">Ketuk untuk pilih bulan / tahun</span>
+        </label>
+        ${!isCur ? `<button class="dp-today-btn" id="${prefix}ThisM" type="button">Bulan Ini</button>` : ""}
+        <button class="cnt-btn" id="${prefix}NextM" type="button" aria-label="Bulan berikutnya">›</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;margin-bottom:9px;">
+        <label for="${prefix}JumpDate" style="font-size:0.74em;color:#A9B6D1;white-space:nowrap;">Loncat / pilih tanggal:</label>
+        <input type="date" id="${prefix}JumpDate" class="q-input-dark" value="${state.selectedDate}" style="padding:5px 8px;font-size:0.78em;flex:1;">
+      </div>`;
+  }
+
+  function wireRekapMonthBar(root, prefix, onChange) {
+    const prev = root.querySelector(`#${prefix}PrevM`);
+    const next = root.querySelector(`#${prefix}NextM`);
+    const mInp = root.querySelector(`#${prefix}MonthInput`);
+    const curBtn = root.querySelector(`#${prefix}ThisM`);
+    const jump = root.querySelector(`#${prefix}JumpDate`);
+    if (prev) prev.addEventListener("click", () => {
+      if (state.rekapMonth === 0) { state.rekapMonth = 11; state.rekapYear--; }
+      else state.rekapMonth--;
+      saveState(); onChange();
+    });
+    if (next) next.addEventListener("click", () => {
+      if (state.rekapMonth === 11) { state.rekapMonth = 0; state.rekapYear++; }
+      else state.rekapMonth++;
+      saveState(); onChange();
+    });
+    if (mInp) mInp.addEventListener("change", () => {
+      if (mInp.value) {
+        const [yy, mm] = mInp.value.split("-").map(Number);
+        if (yy && mm >= 1 && mm <= 12) {
+          state.rekapYear = yy; state.rekapMonth = mm - 1;
+          saveState(); onChange();
+        }
+      }
+    });
+    if (curBtn) curBtn.addEventListener("click", () => {
+      const now = new Date();
+      state.rekapYear = now.getFullYear(); state.rekapMonth = now.getMonth();
+      saveState(); onChange();
+    });
+    if (jump) jump.addEventListener("change", () => {
+      if (jump.value) {
+        const dt = parseISO(jump.value);
+        state.selectedDate = jump.value;
+        state.rekapYear = dt.getFullYear();
+        state.rekapMonth = dt.getMonth();
+        saveState();
+        masjidSelPrayer = getCurNextPrayer().cur.key;
+        openVenueModal("masjid");
+      }
+    });
   }
 
   function openQuranModal() {
@@ -3857,12 +3927,14 @@
           <div class="dist-bar">${cTot?["mushalla","masbuk","lain","sendiri"].map(k=>counts[k]>0?`<div style="width:${counts[k]/cTot*100}%;background:${STATUS_META[k].fill};"></div>`:"").join(""):""}</div>
         </div>
         <div class="app-section">
+          ${renderRekapMonthBar(y, m, "apr")}
           <div class="list-card"><table class="rekap-table"><thead><tr><th style="width:48px;text-align:left;padding-left:8px;">Tgl</th><th>Sub</th><th>Dzu</th><th>Ash</th><th>Mag</th><th>Isy</th><th style="width:38px;">Sun</th></tr></thead><tbody>
             ${rows.map(r=>`<tr><td style="text-align:left;padding-left:8px;white-space:nowrap;"><strong>${r.d}</strong> <span style="font-size:0.7em;color:var(--text-soft);">${r.dn}</span></td>
               ${PRAYERS.map(p=>`<td><button type="button" class="rekap-cell-btn" data-apr-c="${r.di}|${p.key}">${miniArchSVG(r.rc[p.key]||"")}</button></td>`).join("")}
               <td style="font-size:0.74em;font-weight:700;">${r.st||"–"}</td></tr>`).join("")}
           </tbody></table></div>
         </div>`;
+      wireRekapMonthBar(appContent, "apr", renderAppMode);
       appContent.querySelectorAll("[data-apr-c]").forEach(b=>b.addEventListener("click",()=>{const[di,pk]=b.dataset.aprC.split("|");state.selectedDate=di;masjidSelPrayer=pk;openVenueModal("masjid");}));
     } else if (appTab === "jadwal") {
       const deg = city.qibla;

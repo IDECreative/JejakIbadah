@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jejak-ibadah-v4';
+const CACHE_NAME = 'jejak-ibadah-v5';
 const ASSETS = [
   './',
   './index.html',
