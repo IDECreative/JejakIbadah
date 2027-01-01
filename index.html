@@ -1125,14 +1125,119 @@
     background: rgba(232, 190, 94, 0.22); color: #F5D37F; border-color: #E8BE5E;
   }
 
+
+  /* v4: Realtime clock, Calendar date picker & Catatan Baca Al-Qur'an */
+  .live-clock-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: rgba(232,190,94,0.14); border: 1px solid rgba(232,190,94,0.42);
+    color: #F5D37F; font-size: 0.72em; font-weight: 800;
+    padding: 3px 8px; border-radius: 999px; font-variant-numeric: tabular-nums;
+    letter-spacing: 0.03em; white-space: nowrap;
+  }
+  .live-dot {
+    width: 6px; height: 6px; border-radius: 50%; background: #4ADE80;
+    box-shadow: 0 0 6px #4ADE80; animation: pulseLive 1.4s ease-in-out infinite;
+  }
+  @keyframes pulseLive { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+  .date-picker-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    background: #131E3A; border: 1px solid rgba(232,190,94,0.34);
+    border-radius: 13px; padding: 6px 8px; margin-bottom: 10px;
+  }
+  .date-picker-bar.is-past {
+    border-color: rgba(245,180,84,0.75);
+    background: linear-gradient(145deg, rgba(64,46,18,0.55) 0%, #131E3A 100%);
+  }
+  .dp-center {
+    flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center;
+    position: relative; cursor: pointer;
+  }
+  .dp-input {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    opacity: 0; cursor: pointer; z-index: 2;
+  }
+  .dp-label {
+    font-weight: 800; font-size: 0.84em; color: #F4F6FA;
+    display: flex; align-items: center; gap: 5px; white-space: nowrap;
+  }
+  .dp-sub { font-size: 0.68em; color: #F5D37F; font-weight: 600; }
+  .dp-today-btn {
+    padding: 5px 9px; border-radius: 9px; border: 1px solid rgba(232,190,94,0.5);
+    background: rgba(232,190,94,0.18); color: #F5D37F;
+    font-size: 0.68em; font-weight: 800; white-space: nowrap; cursor: pointer;
+  }
+  .dp-today-btn:hover { background: rgba(232,190,94,0.30); }
+  .dp-badge-other {
+    text-align: center; font-size: 0.70em; font-weight: 700; color: #F5D37F;
+    background: rgba(232,190,94,0.12); border: 1px dashed rgba(232,190,94,0.45);
+    border-radius: 9px; padding: 4px 8px; margin: -4px 0 10px;
+  }
+
+  /* Quran Khatam Tracker */
+  .quran-card {
+    background: linear-gradient(145deg, #16264C 0%, #101B36 100%);
+    border: 1px solid rgba(232,190,94,0.38); border-radius: 16px;
+    padding: 13px; color: #F4F6FA;
+  }
+  .quran-bar-bg {
+    height: 8px; border-radius: 999px; background: rgba(255,255,255,0.12);
+    overflow: hidden; margin: 7px 0 6px;
+  }
+  .quran-bar-fill {
+    height: 100%; border-radius: 999px;
+    background: linear-gradient(90deg, #D9A441 0%, #F5D37F 100%);
+    transition: width 0.3s ease;
+  }
+  .quran-prayer-grid {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-top: 8px;
+  }
+  .qp-btn {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 7px 3px; border-radius: 10px; border: 1px solid #2A3B66;
+    background: #131E3A; color: #CBD5EA; font-size: 0.66em; font-weight: 700;
+    cursor: pointer; gap: 2px; transition: all 0.15s ease;
+  }
+  .qp-btn .qp-chk { font-size: 1.05em; color: #64748B; }
+  .qp-btn.done {
+    border-color: #E8BE5E; background: rgba(232,190,94,0.20); color: #F5D37F;
+  }
+  .qp-btn.done .qp-chk { color: #F5D37F; }
+  .q-pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .q-pill {
+    padding: 7px 11px; border-radius: 999px; border: 1px solid #2A3B66;
+    background: #131E3A; color: #CBD5EA; font-size: 0.76em; font-weight: 700;
+    cursor: pointer;
+  }
+  .q-pill.active {
+    border-color: #E8BE5E; background: rgba(232,190,94,0.22); color: #F5D37F;
+  }
+  .q-summary-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 10px;
+  }
+  .q-stat-box {
+    background: #101B36; border: 1px solid #26365E; border-radius: 11px;
+    padding: 9px 10px; text-align: center;
+  }
+  .q-stat-val { font-size: 1.15em; font-weight: 800; color: #F5D37F; font-variant-numeric: tabular-nums; }
+  .q-stat-lbl { font-size: 0.69em; color: #A9B6D1; margin-top: 2px; }
+  .q-input-dark {
+    width: 100%; background: #0E1730; border: 1px solid #2E4270; border-radius: 9px;
+    padding: 7px 9px; color: #F4F6FA; font-size: 0.82em; font-family: inherit;
+  }
+  .q-input-dark:focus { outline: none; border-color: #E8BE5E; }
+  .q-quick-btn {
+    padding: 6px 10px; border-radius: 8px; border: 1px solid rgba(232,190,94,0.38);
+    background: rgba(232,190,94,0.12); color: #F5D37F; font-size: 0.75em; font-weight: 700;
+    cursor: pointer;
+  }
+  .q-quick-btn:hover { background: rgba(232,190,94,0.24); }
+  .app-clock-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-top: 8px; margin-bottom: 8px;
+  }
+
 </style>
-<meta name="theme-color" content="#0E1730">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Jejak Ibadah">
-<link rel="manifest" href="./manifest.json">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
-<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 </head>
 <body>
 
@@ -1372,7 +1477,7 @@
   function parseISO(iso) { const [y,m,d] = iso.split("-").map(Number); return new Date(y, m-1, d); }
   function toISO(dt) { return `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,"0")}-${String(dt.getDate()).padStart(2,"0")}`; }
   function addDays(iso, d) { const dt = parseISO(iso); dt.setDate(dt.getDate()+d); return toISO(dt); }
-  function getTodayISO() { const iso = toISO(new Date()); return iso >= "2025-01-01" ? iso : DEFAULT_TODAY; }
+  function getTodayISO() { return toISO(new Date()); }
   function formatDateIndo(iso) { const dt = parseISO(iso); return `${DAY_FULL[dt.getDay()]}, ${dt.getDate()} ${MONTH_NAMES[dt.getMonth()]} ${dt.getFullYear()}`; }
   function toHijriString(iso) {
     const diff = Math.round((parseISO(iso) - parseISO("2026-12-27")) / 86400000);
@@ -1383,18 +1488,25 @@
   }
   function getMinutes(hhmm) { const [h,m] = hhmm.split(".").map(Number); return h*60+m; }
   function getCityTimes() { return (CITIES[state.settings.cityKey] || CITIES.samarinda).times; }
+  function pad2(n) { return String(Math.floor(n)).padStart(2, "0"); }
+  function getNowClockText(dt) {
+    const d = dt || new Date();
+    return `${pad2(d.getHours())}:${pad2(d.getMinutes())}:${pad2(d.getSeconds())}`;
+  }
   function getCurNextPrayer() {
     const now = new Date();
+    const ns = now.getHours()*3600 + now.getMinutes()*60 + now.getSeconds();
     const nm = now.getHours()*60 + now.getMinutes();
     const times = getCityTimes();
-    const list = PRAYERS.map(p => ({ ...p, time: times[p.key], min: getMinutes(times[p.key]) }));
+    const list = PRAYERS.map(p => ({ ...p, time: times[p.key], min: getMinutes(times[p.key]), sec: getMinutes(times[p.key])*60 }));
     let cur = list[0], next = list[0];
     if (nm < list[0].min) { cur = list[4]; next = list[0]; }
-    else if (nm >= list[4].min) { cur = list[4]; next = { ...list[0], min: list[0].min+1440 }; }
+    else if (nm >= list[4].min) { cur = list[4]; next = { ...list[0], min: list[0].min+1440, sec: (list[0].min+1440)*60 }; }
     else { for (let i=0;i<list.length-1;i++) if (nm>=list[i].min && nm<list[i+1].min) { cur=list[i]; next=list[i+1]; break; } }
-    const diff = Math.max(0, next.min - nm);
-    const h = Math.floor(diff/60), m = diff%60;
-    return { cur, next, diffText: h>0 ? `${h}j ${m}m lagi` : `${m}m lagi` };
+    const diffSec = Math.max(0, next.sec - ns);
+    const h = Math.floor(diffSec/3600), m = Math.floor((diffSec%3600)/60), s = diffSec%60;
+    const diffText = h > 0 ? `${h}j ${m}m ${pad2(s)}d lagi` : `${m}m ${pad2(s)}d lagi`;
+    return { cur, next, diffText, diffSec, nowClock: getNowClockText(now), nowISO: toISO(now) };
   }
 
   function buildSample() {
@@ -1914,7 +2026,7 @@
     document.getElementById("playerNameplate").textContent = m.name;
     document.getElementById("hudAvatar").textContent = (m.name||"F").charAt(0).toUpperCase();
     document.getElementById("hudTitle").textContent = `${m.name} · ${stats.doneCount}/5 Shalat`;
-    document.getElementById("hudSub").innerHTML = `<strong>${next.label} ${next.time}</strong> (${diffText}) · ${city.name}`;
+    document.getElementById("hudSub").innerHTML = `<span id="hudLiveClock" style="color:#F5D37F;font-weight:800;font-variant-numeric:tabular-nums;">${getNowClockText()}</span> · <strong>${next.label} ${next.time}</strong> <span id="hudCountdown">(${diffText})</span> · ${city.name}`;
 
     const badgeText = { masjid: `${stats.doneCount}/5`, rumah: `${state.members.length} Org`, sunnah: `${stats.sTotal} Rkt`, balai: `${stats.jamaahCount} Jmh` };
     const layer = document.getElementById("venueMarkersLayer");
@@ -2209,8 +2321,9 @@
     document.getElementById("modalSub").textContent = `${formatDateIndo(iso)} · ${toHijriString(iso)}`;
     const body = document.getElementById("modalBody");
     body.innerHTML = `
+      ${renderDatePickerBar(iso, "msj")}
       <div style="background:rgba(232,190,94,0.12);border:1px solid rgba(232,190,94,0.36);border-radius:12px;padding:10px 12px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;">
-        <div><div style="font-size:0.72em;font-weight:700;color:#F5D37F;">Waktu berikutnya</div><div style="font-weight:800;">${next.label} ${next.time} <span style="font-weight:600;color:var(--text-muted);font-size:0.85em;">(${diffText})</span></div></div>
+        <div><div style="font-size:0.72em;font-weight:700;color:#F5D37F;">Waktu berikutnya · <span id="msjLiveClock">${getNowClockText()}</span></div><div style="font-weight:800;">${next.label} ${next.time} <span id="msjCountdown" style="font-weight:600;color:var(--text-muted);font-size:0.85em;">(${diffText})</span></div></div>
         <div style="text-align:right;"><div style="font-weight:800;color:#F5D37F;">${jToday}/5</div><div style="font-size:0.68em;color:var(--text-muted);">Berjamaah</div></div>
       </div>
       <div class="arches-grid">
@@ -2244,6 +2357,7 @@
         ${curStatus?`<button class="btn-secondary btn-danger" type="button" id="msjClearBtn" style="flex:0 0 auto;">Hapus</button>`:""}
         <button class="primary-btn" type="button" id="msjDoneBtn">Selesai</button>
       </div>`;
+    wireDatePickerBar(body, "msj", renderMasjidModal);
     body.querySelectorAll("[data-msj-p]").forEach(b => b.addEventListener("click", () => { masjidSelPrayer = b.dataset.msjP; renderMasjidModal(); }));
     body.querySelectorAll("[data-msj-st]").forEach(b => b.addEventListener("click", () => {
       if (!member.records[iso]) member.records[iso] = {};
@@ -2333,18 +2447,13 @@
     const groups = [{ id:"muakkad", title:"Rawatib muakkad" }, { id:"tambahan", title:"Rawatib tambahan" }, { id:"lainnya", title:"Sunnah lainnya" }];
     const body = document.getElementById("modalBody");
     body.innerHTML = `
-      <div style="display:flex;align-items:center;justify-content:space-between;background:var(--surface-alt);border:1px solid var(--border);border-radius:11px;padding:6px 9px;margin-bottom:8px;">
-        <button class="cnt-btn" id="sPrevDay" type="button">‹</button>
-        <span style="font-weight:800;font-size:0.84em;">${formatDateIndo(iso)}</span>
-        <button class="cnt-btn" id="sNextDay" type="button">›</button>
-      </div>
+      ${renderDatePickerBar(iso, "s")}
       ${groups.map(g => `<div class="sunnah-group-lbl">${g.title}</div><div class="list-card">${SUNNAH_ITEMS.filter(x=>x.group===g.id).map(it => {
         const v = Number(sDay[it.key]||0);
         return `<div class="s-row"><div><div class="s-name">${it.name}</div><div class="s-desc">${it.desc}</div></div>
           <div class="cnt-ctrl"><button class="cnt-btn" type="button" data-sm="${it.key}">−</button><span class="cnt-val" style="color:${v>0?"var(--forest-700)":"var(--text)"};">${v}</span><button class="cnt-btn" type="button" data-sp="${it.key}">+</button></div></div>`;
       }).join("")}</div>`).join("")}`;
-    body.querySelector("#sPrevDay").addEventListener("click", () => { state.selectedDate = addDays(state.selectedDate, -1); saveState(); renderSunnahModal(); });
-    body.querySelector("#sNextDay").addEventListener("click", () => { state.selectedDate = addDays(state.selectedDate, 1); saveState(); renderSunnahModal(); });
+    wireDatePickerBar(body, "s", renderSunnahModal);
     body.querySelectorAll("[data-sm]").forEach(b => b.addEventListener("click", () => { const it=SUNNAH_ITEMS.find(x=>x.key===b.dataset.sm); if(!member.sunnah[iso])member.sunnah[iso]={}; member.sunnah[iso][it.key]=Math.max(0, Number(member.sunnah[iso][it.key]||0)-it.step); saveState(); renderHUD(); renderSunnahModal(); }));
     body.querySelectorAll("[data-sp]").forEach(b => b.addEventListener("click", () => { const it=SUNNAH_ITEMS.find(x=>x.key===b.dataset.sp); if(!member.sunnah[iso])member.sunnah[iso]={}; member.sunnah[iso][it.key]=Math.min(it.max, Number(member.sunnah[iso][it.key]||0)+it.step); saveState(); renderHUD(); renderSunnahModal(); }));
   }
@@ -2688,6 +2797,300 @@
     return DAILY_AYAT[idx];
   }
 
+
+  /* ===== v4: AL-QUR'AN KHATAM TRACKER & CALENDAR PICKER ===== */
+  const QURAN_TOTAL_PAGES = 604;
+  const QURAN_TOTAL_AYAT = 6236;
+  const QURAN_SURAHS = [
+    "Al-Fatihah","Al-Baqarah","Ali 'Imran","An-Nisa'","Al-Ma'idah","Al-An'am","Al-A'raf","Al-Anfal","At-Taubah","Yunus",
+    "Hud","Yusuf","Ar-Ra'd","Ibrahim","Al-Hijr","An-Nahl","Al-Isra'","Al-Kahf","Maryam","Taha",
+    "Al-Anbiya'","Al-Hajj","Al-Mu'minun","An-Nur","Al-Furqan","Asy-Syu'ara'","An-Naml","Al-Qasas","Al-'Ankabut","Ar-Rum",
+    "Luqman","As-Sajdah","Al-Ahzab","Saba'","Fatir","Yasin","As-Saffat","Sad","Az-Zumar","Ghafir",
+    "Fussilat","Asy-Syura","Az-Zukhruf","Ad-Dukhan","Al-Jasiyah","Al-Ahqaf","Muhammad","Al-Fath","Al-Hujurat","Qaf",
+    "Az-Zariyat","At-Tur","An-Najm","Al-Qamar","Ar-Rahman","Al-Waqi'ah","Al-Hadid","Al-Mujadilah","Al-Hasyr","Al-Mumtahanah",
+    "As-Saff","Al-Jumu'ah","Al-Munafiqun","At-Tagabun","At-Talaq","At-Tahrim","Al-Mulk","Al-Qalam","Al-Haqqah","Al-Ma'arij",
+    "Nuh","Al-Jinn","Al-Muzzammil","Al-Muddassir","Al-Qiyamah","Al-Insan","Al-Mursalat","An-Naba'","An-Nazi'at","'Abasa",
+    "At-Takwir","Al-Infitar","Al-Mutaffifin","Al-Insyiqaq","Al-Buruj","At-Tariq","Al-A'la","Al-Gasyiyah","Al-Fajr","Al-Balad",
+    "Asy-Syams","Al-Lail","Ad-Duha","Asy-Syarh","At-Tin","Al-'Alaq","Al-Qadr","Al-Bayyinah","Az-Zalzalah","Al-'Adiyat",
+    "Al-Qari'ah","At-Takasur","Al-'Asr","Al-Humazah","Al-Fil","Quraisy","Al-Ma'un","Al-Kausar","Al-Kafirun","An-Nasr",
+    "Al-Lahab","Al-Ikhlas","Al-Falaq","An-Nas"
+  ];
+
+  function ensureQuran(m) {
+    if (!m.quran || typeof m.quran !== "object") {
+      m.quran = {
+        targetMode: "ramadhan",
+        customDays: 60,
+        unit: "halaman",
+        startDate: getTodayISO(),
+        currentJuz: 1,
+        currentSurah: "Al-Fatihah",
+        currentAyat: 1,
+        currentPage: 1,
+        logs: {}
+      };
+    }
+    if (!m.quran.logs) m.quran.logs = {};
+    if (!m.quran.targetMode) m.quran.targetMode = "ramadhan";
+    if (!m.quran.unit) m.quran.unit = "halaman";
+    return m.quran;
+  }
+
+  function getQuranDays(q) {
+    if (q.targetMode === "ramadhan") return 30;
+    if (q.targetMode === "tahun") return 365;
+    return Math.max(1, Math.min(1825, Number(q.customDays) || 60));
+  }
+
+  function getQuranLog(q, iso) {
+    if (!q.logs[iso]) q.logs[iso] = { prayers: {}, extra: 0, note: "" };
+    if (!q.logs[iso].prayers) q.logs[iso].prayers = {};
+    if (typeof q.logs[iso].extra !== "number") q.logs[iso].extra = Number(q.logs[iso].extra) || 0;
+    return q.logs[iso];
+  }
+
+  function calcQuranPlan(m) {
+    const q = ensureQuran(m);
+    const days = getQuranDays(q);
+    const totalPerDayPagesExact = QURAN_TOTAL_PAGES / days;
+    const totalPerDayAyatExact = QURAN_TOTAL_AYAT / days;
+    const perPrayerPagesExact = totalPerDayPagesExact / 5;
+    const perPrayerAyatExact = totalPerDayAyatExact / 5;
+
+    const perPrayerPages = perPrayerPagesExact >= 1 ? Math.round(perPrayerPagesExact) : Math.max(0.5, Math.round(perPrayerPagesExact * 2) / 2);
+    const perPrayerAyat = Math.ceil(perPrayerAyatExact);
+    const dailyPages = q.targetMode === 'ramadhan' ? 20 : Math.round(totalPerDayPagesExact) || 1;
+    const dailyAyat = Math.ceil(totalPerDayAyatExact);
+
+    const fmtNum = v => Number.isInteger(v) ? String(v) : v.toFixed(1).replace(".", ",");
+
+    let totalPagesRead = 0;
+    let totalAyatRead = 0;
+    let totalSessions = 0;
+    Object.values(q.logs || {}).forEach(lg => {
+      const done = PRAYERS.filter(p => lg.prayers && lg.prayers[p.key]).length;
+      totalSessions += done;
+      const ex = Number(lg.extra || 0);
+      if (q.unit === "ayat") {
+        totalAyatRead += done * perPrayerAyat + ex;
+        totalPagesRead += (done * perPrayerAyat + ex) * (QURAN_TOTAL_PAGES / QURAN_TOTAL_AYAT);
+      } else {
+        totalPagesRead += done * perPrayerPages + ex;
+        totalAyatRead += (done * perPrayerPages + ex) * (QURAN_TOTAL_AYAT / QURAN_TOTAL_PAGES);
+      }
+    });
+
+    const targetTotal = q.unit === "ayat" ? QURAN_TOTAL_AYAT : QURAN_TOTAL_PAGES;
+    const currentTotal = q.unit === "ayat" ? Math.round(totalAyatRead) : Math.round(totalPagesRead * 10) / 10;
+    const pct = Math.min(100, Math.round((currentTotal / targetTotal) * 100));
+    const remaining = Math.max(0, Math.round((targetTotal - currentTotal) * 10) / 10);
+    const perDayTarget = q.unit === "ayat" ? dailyAyat : dailyPages;
+    const perPrayerTarget = q.unit === "ayat" ? perPrayerAyat : perPrayerPages;
+    const estDaysLeft = remaining > 0 ? Math.ceil(remaining / Math.max(0.5, perDayTarget)) : 0;
+
+    const targetLabel = q.targetMode === "ramadhan"
+      ? "1 Bulan (Ramadhan · 30 Hari)"
+      : q.targetMode === "tahun"
+        ? "1 Tahun (365 Hari)"
+        : `Kustom (${days} Hari)`;
+
+    const unitLabel = q.unit === "ayat" ? "ayat" : "halaman";
+    const perPrayerText = q.unit === "ayat"
+      ? `${fmtNum(perPrayerAyat)} ayat / shalat`
+      : (perPrayerPagesExact < 1
+          ? `~${fmtNum(perPrayerPagesExact)} hal / shalat (${perPrayerAyat} ayat)`
+          : `${fmtNum(perPrayerPages)} hal / shalat`);
+
+    const dailyText = q.unit === "ayat"
+      ? `${dailyAyat} ayat / hari`
+      : `${dailyPages} hal / hari`;
+
+    return {
+      q, days, targetLabel, unitLabel,
+      dailyPages, dailyAyat, perPrayerPages, perPrayerAyat,
+      perPrayerPagesExact, perPrayerAyatExact,
+      totalPagesRead, totalAyatRead, totalSessions,
+      targetTotal, currentTotal, pct, remaining, perDayTarget, perPrayerTarget,
+      estDaysLeft, perPrayerText, dailyText, fmtNum
+    };
+  }
+
+  function renderDatePickerBar(iso, prefix) {
+    const todayIso = getTodayISO();
+    const isToday = iso === todayIso;
+    const note = !isToday
+      ? `<div class="dp-badge-other">Mencatat tanggal lain: ${formatDateIndo(iso)} (${iso < todayIso ? "hari sebelumnya" : "hari mendatang"})</div>`
+      : "";
+    return `
+      <div class="date-picker-bar ${isToday ? "" : "is-past"}">
+        <button class="cnt-btn" id="${prefix}PrevDay" type="button" aria-label="Hari sebelumnya">‹</button>
+        <label class="dp-center" title="Ketuk untuk memilih tanggal di kalender">
+          <input type="date" class="dp-input" id="${prefix}DateInput" value="${iso}" aria-label="Pilih tanggal kalender">
+          <span class="dp-label">${formatDateIndo(iso)} <span style="color:#F5D37F;font-size:0.9em;">▾</span></span>
+          <span class="dp-sub">${toHijriString(iso)} · Ketuk untuk kalender</span>
+        </label>
+        ${!isToday ? `<button class="dp-today-btn" id="${prefix}TodayBtn" type="button">Hari Ini</button>` : ""}
+        <button class="cnt-btn" id="${prefix}NextDay" type="button" aria-label="Hari berikutnya">›</button>
+      </div>${note}`;
+  }
+
+  function wireDatePickerBar(root, prefix, onChange) {
+    const prev = root.querySelector(`#${prefix}PrevDay`);
+    const next = root.querySelector(`#${prefix}NextDay`);
+    const inp = root.querySelector(`#${prefix}DateInput`);
+    const tBtn = root.querySelector(`#${prefix}TodayBtn`);
+    if (prev) prev.addEventListener("click", () => { state.selectedDate = addDays(state.selectedDate, -1); saveState(); onChange(); });
+    if (next) next.addEventListener("click", () => { state.selectedDate = addDays(state.selectedDate, 1); saveState(); onChange(); });
+    if (inp) inp.addEventListener("change", () => {
+      if (inp.value) { state.selectedDate = inp.value; saveState(); onChange(); }
+    });
+    if (tBtn) tBtn.addEventListener("click", () => { state.selectedDate = getTodayISO(); saveState(); onChange(); });
+  }
+
+  function openQuranModal() {
+    const m = getActiveMember();
+    const iso = state.selectedDate;
+    const plan = calcQuranPlan(m);
+    const q = plan.q;
+    const lg = getQuranLog(q, iso);
+    const doneToday = PRAYERS.filter(p => lg.prayers[p.key]).length;
+    const readToday = doneToday * plan.perPrayerTarget + Number(lg.extra || 0);
+
+    const html = `
+      ${renderDatePickerBar(iso, "qr")}
+      <div class="q-pill-row" aria-label="Pilih target khatam">
+        <button type="button" class="q-pill ${q.targetMode==="ramadhan"?"active":""}" data-q-mode="ramadhan">1 Bulan (Ramadhan)</button>
+        <button type="button" class="q-pill ${q.targetMode==="tahun"?"active":""}" data-q-mode="tahun">1 Tahun</button>
+        <button type="button" class="q-pill ${q.targetMode==="custom"?"active":""}" data-q-mode="custom">Kustom Hari</button>
+      </div>
+      ${q.targetMode === "custom" ? `
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;background:#101B36;border:1px solid #26365E;border-radius:10px;padding:7px 10px;">
+          <span style="font-size:0.78em;color:#CBD5EA;white-space:nowrap;">Target tamat (hari):</span>
+          <input type="number" id="qCustomDays" class="q-input-dark" min="1" max="1825" value="${plan.days}" style="max-width:90px;">
+          <button type="button" class="q-quick-btn" id="qApplyDays">Terapkan</button>
+        </div>` : ""}
+      <div class="q-pill-row" aria-label="Satuan bacaan">
+        <button type="button" class="q-pill ${q.unit==="halaman"?"active":""}" data-q-unit="halaman">Halaman (604)</button>
+        <button type="button" class="q-pill ${q.unit==="ayat"?"active":""}" data-q-unit="ayat">Ayat (6.236)</button>
+      </div>
+
+      <div class="q-summary-grid">
+        <div class="q-stat-box">
+          <div class="q-stat-val">${plan.dailyText}</div>
+          <div class="q-stat-lbl">Target Harian · ${plan.days} Hari</div>
+        </div>
+        <div class="q-stat-box">
+          <div class="q-stat-val" style="font-size:0.98em;">${plan.perPrayerText}</div>
+          <div class="q-stat-lbl">Setiap Shalat Fardhu (5 waktu)</div>
+        </div>
+      </div>
+
+      <div class="quran-card" style="margin-bottom:10px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.82em;">
+          <strong>Progress Khatam Keseluruhan</strong>
+          <strong style="color:#F5D37F;">${plan.pct}%</strong>
+        </div>
+        <div class="quran-bar-bg"><div class="quran-bar-fill" style="width:${plan.pct}%;"></div></div>
+        <div style="display:flex;justify-content:space-between;font-size:0.72em;color:#A9B6D1;">
+          <span>Tercapai: <strong style="color:#F4F6FA;">${plan.fmtNum(plan.currentTotal)} / ${plan.targetTotal}</strong> ${plan.unitLabel}</span>
+          <span>${plan.remaining > 0 ? `Sisa ~${plan.estDaysLeft} hari` : "Alhamdulillah Khatam!"}</span>
+        </div>
+      </div>
+
+      <div class="quran-card" style="margin-bottom:10px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong style="font-size:0.85em;">Checklist Bacaan · ${formatDateIndo(iso)}</strong>
+          <span style="font-size:0.74em;color:#F5D37F;font-weight:700;">${doneToday}/5 waktu · ${plan.fmtNum(readToday)} ${plan.unitLabel}</span>
+        </div>
+        <div class="quran-prayer-grid">
+          ${PRAYERS.map(p => {
+            const ok = Boolean(lg.prayers[p.key]);
+            return `<button type="button" class="qp-btn ${ok?"done":""}" data-q-pr="${p.key}">
+              <span class="qp-chk">${ok?"✓":"○"}</span>
+              <span>${p.label}</span>
+              <span style="font-size:0.88em;opacity:0.85;">${plan.fmtNum(plan.perPrayerTarget)} ${q.unit==="ayat"?"ayt":"hal"}</span>
+            </button>`;
+          }).join("")}
+        </div>
+        <div style="margin-top:10px;">
+          <div style="font-size:0.74em;color:#A9B6D1;margin-bottom:5px;">Tambahan manual hari ini (${plan.unitLabel}): <strong style="color:#F5D37F;">+${plan.fmtNum(lg.extra||0)}</strong></div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+            ${(q.unit==="ayat" ? [5,10,20,50] : [1,2,4,10]).map(n => `<button type="button" class="q-quick-btn" data-q-add="${n}">+${n}</button>`).join("")}
+            <button type="button" class="q-quick-btn" id="qResetDayExtra" style="border-color:#475569;color:#CBD5EA;background:#131E3A;">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="quran-card">
+        <strong style="font-size:0.85em;display:block;margin-bottom:7px;">Penanda Posisi Terakhir</strong>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:7px;">
+          <div>
+            <label style="font-size:0.7em;color:#A9B6D1;display:block;margin-bottom:2px;">Juz (1–30)</label>
+            <input type="number" id="qPosJuz" class="q-input-dark" min="1" max="30" value="${Number(q.currentJuz)||1}">
+          </div>
+          <div>
+            <label style="font-size:0.7em;color:#A9B6D1;display:block;margin-bottom:2px;">Halaman (1–604)</label>
+            <input type="number" id="qPosPage" class="q-input-dark" min="1" max="604" value="${Number(q.currentPage)||1}">
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:7px;margin-bottom:7px;">
+          <div>
+            <label style="font-size:0.7em;color:#A9B6D1;display:block;margin-bottom:2px;">Surah</label>
+            <select id="qPosSurah" class="q-input-dark">
+              ${QURAN_SURAHS.map(s => `<option value="${s}" ${q.currentSurah===s?"selected":""}>${s}</option>`).join("")}
+            </select>
+          </div>
+          <div>
+            <label style="font-size:0.7em;color:#A9B6D1;display:block;margin-bottom:2px;">Ayat</label>
+            <input type="number" id="qPosAyat" class="q-input-dark" min="1" max="286" value="${Number(q.currentAyat)||1}">
+          </div>
+        </div>
+        <button type="button" class="primary-btn" id="qSavePosBtn" style="margin-top:4px;">Simpan Posisi Bacaan</button>
+      </div>
+    `;
+
+    openModal("Catatan Baca Al-Qur'an", `${plan.targetLabel} · ${plan.perPrayerText}`, html);
+    const body = document.getElementById("modalBody");
+    wireDatePickerBar(body, "qr", openQuranModal);
+
+    body.querySelectorAll("[data-q-mode]").forEach(btn => btn.addEventListener("click", () => {
+      q.targetMode = btn.dataset.qMode;
+      saveState(); openQuranModal();
+    }));
+    const applyDays = body.querySelector("#qApplyDays");
+    if (applyDays) applyDays.addEventListener("click", () => {
+      const val = Number(body.querySelector("#qCustomDays").value);
+      q.customDays = Math.max(1, Math.min(1825, val || 60));
+      saveState(); openQuranModal();
+    });
+    body.querySelectorAll("[data-q-unit]").forEach(btn => btn.addEventListener("click", () => {
+      q.unit = btn.dataset.qUnit;
+      saveState(); openQuranModal();
+    }));
+    body.querySelectorAll("[data-q-pr]").forEach(btn => btn.addEventListener("click", () => {
+      const k = btn.dataset.qPr;
+      lg.prayers[k] = !lg.prayers[k];
+      saveState(); openQuranModal();
+    }));
+    body.querySelectorAll("[data-q-add]").forEach(btn => btn.addEventListener("click", () => {
+      lg.extra = Number(lg.extra || 0) + Number(btn.dataset.qAdd);
+      saveState(); openQuranModal();
+    }));
+    const rst = body.querySelector("#qResetDayExtra");
+    if (rst) rst.addEventListener("click", () => {
+      lg.extra = 0; saveState(); openQuranModal();
+    });
+    const savePos = body.querySelector("#qSavePosBtn");
+    if (savePos) savePos.addEventListener("click", () => {
+      q.currentJuz = Math.max(1, Math.min(30, Number(body.querySelector("#qPosJuz").value)||1));
+      q.currentPage = Math.max(1, Math.min(604, Number(body.querySelector("#qPosPage").value)||1));
+      q.currentSurah = body.querySelector("#qPosSurah").value;
+      q.currentAyat = Math.max(1, Math.min(286, Number(body.querySelector("#qPosAyat").value)||1));
+      saveState();
+      showToast(`Tersimpan: Juz ${q.currentJuz} · ${q.currentSurah} : ${q.currentAyat}`);
+    });
+  }
+
   function ensureMemberExtras(m) {
     if (!m.mood) m.mood = {};
     if (!m.lessons) m.lessons = {};
@@ -2696,6 +3099,7 @@
       { id: "d1", text: "Kesehatan & keberkahan keluarga", status: "ikhtiar", date: getTodayISO() },
       { id: "d2", text: "Istiqamah shalat berjamaah", status: "terkabul", date: getTodayISO() }
     ];
+    ensureQuran(m);
     return m;
   }
 
@@ -2713,6 +3117,9 @@
         else if (st === "masbuk" || st === "lain") pts += 15;
         else if (st === "sendiri") pts += 8;
       });
+    });
+    Object.values((m.quran && m.quran.logs) || {}).forEach(lg => {
+      Object.values(lg.prayers || {}).forEach(ok => { if (ok) pts += 10; });
     });
     Object.values(m.sunnah || {}).forEach(sd => {
       Object.values(sd || {}).forEach(r => { pts += Number(r || 0) * 3; });
@@ -3200,10 +3607,15 @@
             <div class="mood-week-dots" aria-label="Hatiku minggu ini">${weekDots.join("")}</div>
           </div>
 
+          <div class="app-clock-row">
+            <span class="live-clock-badge"><span class="live-dot"></span><span id="appLiveClock">${getNowClockText()}</span></span>
+            <span style="font-size:0.72em;color:#A9B6D1;">Waktu nyata · ${city.name}</span>
+          </div>
+          ${renderDatePickerBar(iso, "app")}
           <div class="arc-card">
             ${buildPrayerArcSVG(times, cur.key, next.key)}
             <div class="arc-foot">
-              <div><strong style="color:#F5D37F;">${next.label}</strong> dalam <strong>${diffText}</strong> · ${next.time}</div>
+              <div><strong style="color:#F5D37F;">${next.label}</strong> dalam <strong id="appNextCountdown">${diffText}</strong> · ${next.time}</div>
               <button type="button" class="qibla-pill" id="appQiblaBtn">Kiblat ${city.qibla}°</button>
             </div>
           </div>
@@ -3268,6 +3680,35 @@
             </div>
           </div>
 
+          ${(() => {
+            const qp = calcQuranPlan(member);
+            const qlg = getQuranLog(qp.q, iso);
+            const qDone = PRAYERS.filter(p => qlg.prayers[p.key]).length;
+            return `<div class="quran-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                <div>
+                  <div style="font-weight:800;font-size:0.94em;color:#F5D37F;">Catatan Baca Al-Qur'an</div>
+                  <div style="font-size:0.74em;color:#CBD5EA;">Target: ${qp.targetLabel} · <strong>${qp.perPrayerText}</strong></div>
+                </div>
+                <button type="button" id="appOpenQuran" style="font-size:0.76em;font-weight:700;color:#F5D37F;white-space:nowrap;">Atur ›</button>
+              </div>
+              <div class="quran-bar-bg"><div class="quran-bar-fill" style="width:${qp.pct}%;"></div></div>
+              <div style="display:flex;justify-content:space-between;font-size:0.70em;color:#A9B6D1;">
+                <span>Khatam: <strong style="color:#F4F6FA;">${qp.fmtNum(qp.currentTotal)}/${qp.targetTotal}</strong> ${qp.unitLabel} (${qp.pct}%)</span>
+                <span>Hari ini: ${qDone}/5 waktu</span>
+              </div>
+              <div class="quran-prayer-grid">
+                ${PRAYERS.map(p => {
+                  const ok = Boolean(qlg.prayers[p.key]);
+                  return `<button type="button" class="qp-btn ${ok?"done":""}" data-app-qpr="${p.key}">
+                    <span class="qp-chk">${ok?"✓":"○"}</span>
+                    <span>${p.label}</span>
+                  </button>`;
+                }).join("")}
+              </div>
+            </div>`;
+          })()}
+
           <button type="button" class="app-card" id="appOpenDoaHarian" style="text-align:left;width:100%;display:flex;justify-content:space-between;align-items:center;border-color:rgba(232,190,94,0.36);background:linear-gradient(145deg,#16254A 0%,#111D3A 100%);">
             <div>
               <div style="font-weight:800;font-size:0.94em;color:#F5D37F;">Doa Sehari-hari (Sunnah)</div>
@@ -3295,6 +3736,14 @@
       appContent.querySelector("#appGoSunnah").addEventListener("click", () => openAppMode("sunnah"));
       appContent.querySelector("#appManageAmalan").addEventListener("click", openCustomAmalanModal);
       appContent.querySelector("#appOpenRumah").addEventListener("click", () => openVenueModal("rumah"));
+      wireDatePickerBar(appContent, "app", renderAppMode);
+      const appQrBtn = appContent.querySelector("#appOpenQuran"); if (appQrBtn) appQrBtn.addEventListener("click", openQuranModal);
+      appContent.querySelectorAll("[data-app-qpr]").forEach(b => b.addEventListener("click", () => {
+        const qq = ensureQuran(member);
+        const qlg = getQuranLog(qq, iso);
+        qlg.prayers[b.dataset.appQpr] = !qlg.prayers[b.dataset.appQpr];
+        saveState(); renderAppMode();
+      }));
       appContent.querySelector("#appOpenDoaHarian").addEventListener("click", openDoaHarianModal);
       appContent.querySelector("#appOpenDoa").addEventListener("click", openDoaModal);
       appContent.querySelectorAll("[data-sky-doa]").forEach(b => b.addEventListener("click", openDoaModal));
@@ -3360,6 +3809,14 @@
             <div style="font-size:0.78em;color:#A9B6D1;margin-top:6px;text-align:right;">— ${ayat.src}</div>
           </div>
 
+          <button type="button" class="lesson-card" id="ilmuOpenQuran" style="border-color:rgba(232,190,94,0.40);background:rgba(232,190,94,0.08);">
+            <div>
+              <div style="font-size:0.92em;font-weight:800;color:#F5D37F;">Catatan Baca Al-Qur'an (Khatam)</div>
+              <div style="font-size:0.76em;color:#CBD5EA;">Target 1 bulan (Ramadhan) atau 1 tahun · per shalat fardhu</div>
+            </div>
+            <span style="font-size:1.25em;color:#F5D37F;">›</span>
+          </button>
+
           <button type="button" class="lesson-card" id="ilmuOpenDoaHarian" style="border-color:rgba(232,190,94,0.40);background:rgba(232,190,94,0.08);">
             <div>
               <div style="font-size:0.92em;font-weight:800;color:#F5D37F;">Doa Sehari-hari (Sunnah)</div>
@@ -3385,6 +3842,7 @@
             }).join("")}
           </div>
         </div>`;
+      const ilQrBtn = appContent.querySelector("#ilmuOpenQuran"); if (ilQrBtn) ilQrBtn.addEventListener("click", openQuranModal);
       const ilDoaBtn = appContent.querySelector("#ilmuOpenDoaHarian"); if (ilDoaBtn) ilDoaBtn.addEventListener("click", openDoaHarianModal);
       appContent.querySelectorAll("[data-open-lesson]").forEach(b => b.addEventListener("click", () => openLessonModal(b.dataset.openLesson)));
     } else if (appTab === "rekap") {
@@ -3460,15 +3918,37 @@
   else document.getElementById("introNameInput").value = getActiveMember().name;
   renderHUD();
   requestAnimationFrame(gameLoop);
+  let _lastRealDayISO = getTodayISO();
+  function tickRealtimeClock() {
+    const info = getCurNextPrayer();
+    const hudClk = document.getElementById("hudLiveClock");
+    if (hudClk) hudClk.textContent = info.nowClock;
+    const hudCd = document.getElementById("hudCountdown");
+    if (hudCd) hudCd.textContent = `(${info.diffText})`;
+    const appClk = document.getElementById("appLiveClock");
+    if (appClk) appClk.textContent = info.nowClock;
+    const appCd = document.getElementById("appNextCountdown");
+    if (appCd) appCd.textContent = info.diffText;
+    const msjClk = document.getElementById("msjLiveClock");
+    if (msjClk) msjClk.textContent = info.nowClock;
+    const msjCd = document.getElementById("msjCountdown");
+    if (msjCd) msjCd.textContent = `(${info.diffText})`;
+    const splashPill = document.getElementById("splashNextPill");
+    if (splashPill && !document.getElementById("splashScreen").classList.contains("hidden")) {
+      splashPill.innerHTML = `${info.nowClock} · Menuju <strong>${info.next.label} ${info.next.time}</strong> · ${info.diffText}`;
+    }
+    if (info.nowISO !== _lastRealDayISO) {
+      const wasToday = state.selectedDate === _lastRealDayISO;
+      _lastRealDayISO = info.nowISO;
+      if (wasToday) { state.selectedDate = info.nowISO; saveState(); }
+      renderHUD();
+      if (appModeOpen) renderAppMode();
+    }
+  }
+  tickRealtimeClock();
+  setInterval(tickRealtimeClock, 1000);
   setInterval(renderHUD, 30000);
 })();
-</script>
-<script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
-  });
-}
 </script>
 </body>
 </html>
