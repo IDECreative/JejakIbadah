@@ -1080,6 +1080,51 @@
     color: #F5D37F !important;
   }
 
+
+  /* ===== KUMPULAN DOA HARIAN SUNNAH ===== */
+  .dh-cat-row {
+    display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px;
+    scrollbar-width: none;
+  }
+  .dh-cat-row::-webkit-scrollbar { display: none; }
+  .dh-cat-pill {
+    flex: 0 0 auto; padding: 6px 12px; border-radius: 999px;
+    font-size: 0.76em; font-weight: 700;
+    background: #192647; color: #B9C7E2; border: 1px solid #2A3B66;
+  }
+  .dh-cat-pill.active {
+    background: rgba(232, 190, 94, 0.20); color: #F5D37F; border-color: #F5D37F;
+  }
+  .dh-card {
+    background: #172342; border: 1px solid #26365E; border-radius: 14px;
+    padding: 13px; margin-bottom: 9px;
+  }
+  .dh-card.fav { border-color: rgba(232, 190, 94, 0.52); }
+  .dh-ar {
+    direction: rtl; text-align: right;
+    font-size: 1.32em; line-height: 1.95; color: #FFF5D8;
+    font-family: "Traditional Arabic", "Amiri", "Noto Naskh Arabic", "DejaVu Sans", serif;
+    margin: 8px 0 6px;
+  }
+  .dh-lat {
+    font-style: italic; font-size: 0.8em; color: #F5D37F; line-height: 1.45; margin-bottom: 5px;
+  }
+  .dh-tr {
+    font-size: 0.82em; color: #DCE4F5; line-height: 1.48; margin-bottom: 6px;
+  }
+  .dh-foot {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    font-size: 0.72em; color: #95A6C6; padding-top: 6px;
+    border-top: 1px solid rgba(255,255,255,0.07);
+  }
+  .dh-fav-btn {
+    padding: 4px 10px; border-radius: 999px; font-size: 0.96em; font-weight: 700;
+    background: rgba(255,255,255,0.08); color: #CBD5EA; border: 1px solid #2E406B;
+  }
+  .dh-fav-btn.on {
+    background: rgba(232, 190, 94, 0.22); color: #F5D37F; border-color: #E8BE5E;
+  }
+
 </style>
 <meta name="theme-color" content="#0E1730">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2128,6 +2173,17 @@
     else if (id==="install") renderInstallModal();
     else if (id==="sync") renderSyncModal();
   }
+  function openModal(title, sub, bodyHtml) {
+    openModalId = "custom";
+    const tEl = document.getElementById("modalTitle");
+    const sEl = document.getElementById("modalSub");
+    const bEl = document.getElementById("modalBody");
+    const bdEl = document.getElementById("venueModalBackdrop");
+    if (tEl) tEl.textContent = title || "";
+    if (sEl) sEl.textContent = sub || "";
+    if (bEl) bEl.innerHTML = bodyHtml || "";
+    if (bdEl) bdEl.classList.add("open");
+  }
   function closeModal() {
     openModalId = null; batchMode = false; batchSet.clear();
     document.getElementById("venueModalBackdrop").classList.remove("open");
@@ -2752,6 +2808,221 @@
     renderBody();
   }
 
+
+  /* ===== KUMPULAN DOA HARIAN (SUNNAH) ===== */
+  const DOA_HARIAN_CATS = ["Semua", "Rumah", "Perjalanan", "Masjid", "Makan & Tidur", "Harian"];
+  const DOA_HARIAN = [
+    {
+      id: "masuk_rumah", cat: "Rumah", title: "Doa Masuk Rumah",
+      ar: "اَللّٰهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ الْمَوْلِجِ وَخَيْرَ الْمَخْرَجِ، بِسْمِ اللّٰهِ وَلَجْنَا، وَبِسْمِ اللّٰهِ خَرَجْنَا، وَعَلَى اللّٰهِ رَبِّنَا تَوَكَّلْنَا",
+      lat: "Allahumma innii as-aluka khairal mauliji wa khairal makhraji, bismillahi walajnaa, wa bismillahi kharajnaa, wa 'alallahi rabbinaa tawakkalnaa.",
+      tr: "Ya Allah, sesungguhnya aku memohon kepada-Mu kebaikan tempat masuk dan kebaikan tempat keluar. Dengan nama Allah kami masuk, dengan nama Allah kami keluar, dan kepada Allah Tuhan kami, kami bertawakal. (Kemudian ucapkan salam kepada penghuni rumah.)",
+      src: "HR. Abu Dawud"
+    },
+    {
+      id: "keluar_rumah", cat: "Rumah", title: "Doa Keluar Rumah",
+      ar: "بِسْمِ اللّٰهِ تَوَكَّلْتُ عَلَى اللّٰهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ",
+      lat: "Bismillahi tawakkaltu 'alallah, wa laa haula wa laa quwwata illaa billah.",
+      tr: "Dengan nama Allah, aku bertawakal kepada Allah. Tiada daya dan kekuatan kecuali dengan pertolongan Allah.",
+      src: "HR. Abu Dawud & Tirmidzi"
+    },
+    {
+      id: "masuk_wc", cat: "Rumah", title: "Doa Masuk WC / Kamar Mandi",
+      ar: "بِسْمِ اللّٰهِ، اَللّٰهُمَّ إِنِّي أَعُوْذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ",
+      lat: "Bismillah, Allahumma innii a'uudzu bika minal khubutsi wal khabaa-its.",
+      tr: "Dengan nama Allah. Ya Allah, sesungguhnya aku berlindung kepada-Mu dari godaan setan laki-laki dan setan perempuan.",
+      src: "HR. Bukhari & Muslim"
+    },
+    {
+      id: "keluar_wc", cat: "Rumah", title: "Doa Keluar WC / Kamar Mandi",
+      ar: "غُفْرَانَكَ",
+      lat: "Ghufraanaka.",
+      tr: "Aku memohon ampunan-Mu (ya Allah).",
+      src: "HR. Abu Dawud & Tirmidzi"
+    },
+    {
+      id: "bercermin", cat: "Rumah", title: "Doa Bercermin (Berkaca)",
+      ar: "اَللّٰهُمَّ كَمَا حَسَّنْتَ خَلْقِي فَحَسِّنْ خُلُقِي",
+      lat: "Allahumma kamaa hassanta khalqii fahassin khuluqii.",
+      tr: "Ya Allah, sebagaimana Engkau telah memperindah penciptaanku (fisikku), maka perindahlah pula akhlakku.",
+      src: "HR. Ahmad"
+    },
+    {
+      id: "pakai_baju", cat: "Rumah", title: "Doa Memakai Pakaian",
+      ar: "الْحَمْدُ لِلّٰهِ الَّذِي كَسَانِي هٰذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ",
+      lat: "Alhamdulillahilladzii kasaanii haadzaa wa razaqaniihi min ghairi haulin minnii wa laa quwwah.",
+      tr: "Segala puji bagi Allah yang telah memakaikan pakaian ini kepadaku dan mengaruniakannya kepadaku tanpa daya dan kekuatan dariku.",
+      src: "HR. Abu Dawud & Tirmidzi"
+    },
+    {
+      id: "safar", cat: "Perjalanan", title: "Doa Naik Kendaraan / Dalam Perjalanan",
+      ar: "سُبْحَانَ الَّذِي سَخَّرَ لَنَا هٰذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ",
+      lat: "Subhaanalladzii sakhkhara lanaa haadzaa wa maa kunnaa lahu muqriniin, wa innaa ilaa rabbinaa lamunqalibuun.",
+      tr: "Mahasuci Allah yang telah menundukkan semua ini bagi kami, padahal kami sebelumnya tidak mampu menguasainya. Dan sesungguhnya kepada Tuhan kamilah kami akan kembali.",
+      src: "QS. Az-Zukhruf 43:13–14 · HR. Muslim"
+    },
+    {
+      id: "masuk_masjid", cat: "Masjid", title: "Doa Masuk Masjid",
+      ar: "اَللّٰهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ",
+      lat: "Allahummaftah lii abwaaba rahmatik.",
+      tr: "Ya Allah, bukakanlah bagiku pintu-pintu rahmat-Mu.",
+      src: "HR. Muslim"
+    },
+    {
+      id: "keluar_masjid", cat: "Masjid", title: "Doa Keluar Masjid",
+      ar: "اَللّٰهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ",
+      lat: "Allahumma innii as-aluka min fadhlika.",
+      tr: "Ya Allah, sesungguhnya aku memohon kepada-Mu sebagian dari karunia-Mu.",
+      src: "HR. Muslim"
+    },
+    {
+      id: "setelah_wudhu", cat: "Masjid", title: "Doa Setelah Wudhu",
+      ar: "أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ. اَللّٰهُمَّ اجْعَلْنِي مِنَ التَّوَّابِينَ وَاجْعَلْنِي مِنَ الْمُتَطَهِّرِينَ",
+      lat: "Asyhadu an laa ilaaha illallahu wahdahu laa syariika lah, wa asyhadu anna Muhammadan 'abduhu wa rasuuluh. Allahummaj'alnii minat tawwaabiina waj'alnii minal mutathahhiriin.",
+      tr: "Aku bersaksi tiada Tuhan selain Allah Yang Maha Esa, dan aku bersaksi Muhammad adalah hamba dan utusan-Nya. Ya Allah, jadikanlah aku termasuk orang-orang yang bertaubat dan orang-orang yang menyucikan diri.",
+      src: "HR. Muslim & Tirmidzi"
+    },
+    {
+      id: "sebelum_makan", cat: "Makan & Tidur", title: "Doa Sebelum Makan",
+      ar: "بِسْمِ اللّٰهِ",
+      lat: "Bismillah. (Jika lupa di awal: Bismillahi awwalahu wa aakhirahu.)",
+      tr: "Dengan nama Allah. (Jika lupa membaca di awal, bacalah: Dengan nama Allah pada awal dan akhirnya.)",
+      src: "HR. Bukhari & Muslim"
+    },
+    {
+      id: "sesudah_makan", cat: "Makan & Tidur", title: "Doa Sesudah Makan",
+      ar: "الْحَمْدُ لِلّٰهِ الَّذِي أَطْعَمَنِي هٰذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ",
+      lat: "Alhamdulillahilladzii ath'amanii haadzaa wa razaqaniihi min ghairi haulin minnii wa laa quwwah.",
+      tr: "Segala puji bagi Allah yang telah memberiku makanan ini dan mengaruniakannya kepadaku tanpa daya dan kekuatan dariku.",
+      src: "HR. Abu Dawud & Tirmidzi"
+    },
+    {
+      id: "sebelum_tidur", cat: "Makan & Tidur", title: "Doa Sebelum Tidur",
+      ar: "بِسْمِكَ اللّٰهُمَّ أَمُوتُ وَأَحْيَا",
+      lat: "Bismika Allahumma amuutu wa ahyaa.",
+      tr: "Dengan nama-Mu ya Allah, aku mati dan aku hidup.",
+      src: "HR. Bukhari"
+    },
+    {
+      id: "bangun_tidur", cat: "Makan & Tidur", title: "Doa Bangun Tidur",
+      ar: "الْحَمْدُ لِلّٰهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ",
+      lat: "Alhamdulillahilladzii ahyaanaa ba'da maa amaatanaa wa ilaihin nusyuur.",
+      tr: "Segala puji bagi Allah yang telah menghidupkan kami setelah mematikan kami, dan hanya kepada-Nya kami dikembalikan.",
+      src: "HR. Bukhari"
+    },
+    {
+      id: "ilmu_bermanfaat", cat: "Harian", title: "Doa Memohon Ilmu Bermanfaat",
+      ar: "اَللّٰهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا",
+      lat: "Allahumma innii as-aluka 'ilman naafi'an, wa rizqan thayyiban, wa 'amalan mutaqabbalan.",
+      tr: "Ya Allah, sesungguhnya aku memohon kepada-Mu ilmu yang bermanfaat, rezeki yang baik (halal), dan amal yang diterima.",
+      src: "HR. Ibnu Majah"
+    },
+    {
+      id: "orang_tua", cat: "Harian", title: "Doa untuk Kedua Orang Tua",
+      ar: "رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ وَارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا",
+      lat: "Rabbighfir lii wa liwaalidayya warhamhumaa kamaa rabbayaanii shaghiiraa.",
+      tr: "Ya Tuhanku, ampunilah dosaku dan dosa kedua orang tuaku, serta sayangilah keduanya sebagaimana mereka telah mendidikku sewaktu kecil.",
+      src: "QS. Al-Isra' 17:24"
+    },
+    {
+      id: "sapu_jagat", cat: "Harian", title: "Doa Kebaikan Dunia & Akhirat",
+      ar: "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
+      lat: "Rabbanaa aatinaa fid dunyaa hasanah, wa fil aakhirati hasanah, wa qinaa 'adzaaban naar.",
+      tr: "Ya Tuhan kami, berilah kami kebaikan di dunia dan kebaikan di akhirat, serta lindungilah kami dari siksa neraka.",
+      src: "QS. Al-Baqarah 2:201 · HR. Bukhari & Muslim"
+    },
+    {
+      id: "turun_hujan", cat: "Harian", title: "Doa Saat Turun Hujan",
+      ar: "اَللّٰهُمَّ صَيِّبًا نَافِعًا",
+      lat: "Allahumma shayyiban naafi'an.",
+      tr: "Ya Allah, turunkanlah hujan yang membawa manfaat.",
+      src: "HR. Bukhari"
+    },
+    {
+      id: "jenguk_sakit", cat: "Harian", title: "Doa Menjenguk Orang Sakit",
+      ar: "لَا بَأْسَ طَهُورٌ إِنْ شَاءَ اللّٰهُ",
+      lat: "Laa ba'sa thahuurun in syaa Allah.",
+      tr: "Tidak mengapa, semoga sakit ini menjadi penghapus dosa, insyaAllah.",
+      src: "HR. Bukhari"
+    },
+    {
+      id: "penutup_majelis", cat: "Harian", title: "Doa Penutup Majelis (Kafaratul Majelis)",
+      ar: "سُبْحَانَكَ اللّٰهُمَّ وَبِحَمْدِكَ، أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا أَنْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ",
+      lat: "Subhaanakallahumma wa bihamdika, asyhadu an laa ilaaha illaa anta, astaghfiruka wa atuubu ilaika.",
+      tr: "Mahasuci Engkau ya Allah dan segala puji bagi-Mu. Aku bersaksi tiada Tuhan selain Engkau, aku memohon ampun dan bertaubat kepada-Mu.",
+      src: "HR. Tirmidzi & Abu Dawud"
+    }
+  ];
+
+  let dhFilterCat = "Semua";
+  let dhSearchQuery = "";
+
+  function openDoaHarianModal() {
+    const m = ensureMemberExtras(getActiveMember());
+    if (!Array.isArray(m.favDoaHarian)) m.favDoaHarian = [];
+
+    const drawList = () => {
+      const q = dhSearchQuery.trim().toLowerCase();
+      const filtered = DOA_HARIAN.filter(d => {
+        const okCat = dhFilterCat === "Semua" || d.cat === dhFilterCat;
+        const okQ = !q || d.title.toLowerCase().includes(q) || d.tr.toLowerCase().includes(q) || d.lat.toLowerCase().includes(q) || d.cat.toLowerCase().includes(q);
+        return okCat && okQ;
+      });
+      // Sort favorites gently to top when viewing Semua without search
+      if (dhFilterCat === "Semua" && !q) {
+        filtered.sort((a, b) => (m.favDoaHarian.includes(b.id) ? 1 : 0) - (m.favDoaHarian.includes(a.id) ? 1 : 0));
+      }
+      const listEl = document.getElementById("dhListWrap");
+      if (!listEl) return;
+      listEl.innerHTML = filtered.length ? filtered.map(d => {
+        const isFav = m.favDoaHarian.includes(d.id);
+        return `<div class="dh-card ${isFav ? "fav" : ""}">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <strong style="font-size:0.9em;color:#F4F6FA;">${d.title}</strong>
+            <span style="font-size:0.68em;color:#F5D37F;background:rgba(232,190,94,0.14);padding:2px 8px;border-radius:999px;flex-shrink:0;">${d.cat}</span>
+          </div>
+          <div class="dh-ar">${d.ar}</div>
+          <div class="dh-lat">${d.lat}</div>
+          <div class="dh-tr">${d.tr}</div>
+          <div class="dh-foot">
+            <span>${d.src}</span>
+            <button type="button" class="dh-fav-btn ${isFav ? "on" : ""}" data-dh-fav="${d.id}">${isFav ? "★ Favorit" : "☆ Simpan"}</button>
+          </div>
+        </div>`;
+      }).join("") : `<div style="text-align:center;color:#95A6C6;font-size:0.84em;padding:24px 8px;">Doa tidak ditemukan. Coba kata kunci lain.</div>`;
+
+      listEl.querySelectorAll("[data-dh-fav]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.dhFav;
+          const idx = m.favDoaHarian.indexOf(id);
+          if (idx >= 0) m.favDoaHarian.splice(idx, 1);
+          else { m.favDoaHarian.push(id); showToast("Disimpan ke favorit ⭐"); }
+          saveState();
+          drawList();
+        });
+      });
+    };
+
+    openModal("Doa Sehari-hari (Sunnah)", `${DOA_HARIAN.length} doa pilihan lengkap Arab, Latin & artinya`, `
+      <input id="dhSearchInput" class="field-input" style="margin-bottom:9px;" placeholder="Cari doa... (contoh: rumah, WC, bercermin, perjalanan)" value="${escapeHtml(dhSearchQuery)}">
+      <div class="dh-cat-row" id="dhCatRow">
+        ${DOA_HARIAN_CATS.map(c => `<button type="button" class="dh-cat-pill ${dhFilterCat === c ? "active" : ""}" data-dh-cat="${c}">${c}</button>`).join("")}
+      </div>
+      <div id="dhListWrap" style="max-height:54dvh;overflow-y:auto;padding-right:2px;"></div>
+    `);
+
+    const sInput = document.getElementById("dhSearchInput");
+    sInput.addEventListener("input", () => { dhSearchQuery = sInput.value; drawList(); });
+    document.querySelectorAll("[data-dh-cat]").forEach(b => {
+      b.addEventListener("click", () => {
+        dhFilterCat = b.dataset.dhCat;
+        document.querySelectorAll("[data-dh-cat]").forEach(x => x.classList.toggle("active", x.dataset.dhCat === dhFilterCat));
+        drawList();
+      });
+    });
+    drawList();
+  }
+
   function openDoaModal() {
     const m = ensureMemberExtras(getActiveMember());
     const draw = () => {
@@ -2997,6 +3268,14 @@
             </div>
           </div>
 
+          <button type="button" class="app-card" id="appOpenDoaHarian" style="text-align:left;width:100%;display:flex;justify-content:space-between;align-items:center;border-color:rgba(232,190,94,0.36);background:linear-gradient(145deg,#16254A 0%,#111D3A 100%);">
+            <div>
+              <div style="font-weight:800;font-size:0.94em;color:#F5D37F;">Doa Sehari-hari (Sunnah)</div>
+              <div style="font-size:0.78em;color:var(--text-muted);">Masuk rumah, WC, bercermin, perjalanan &amp; lainnya (20 doa)</div>
+            </div>
+            <span style="font-size:1.3em;color:#F5D37F;">›</span>
+          </button>
+
           <div class="doa-sky-card">
             <div style="display:flex;justify-content:space-between;align-items:center;">
               <strong style="font-size:0.94em;color:#F4F6FA;">Langit Doa Pribadi</strong>
@@ -3016,6 +3295,7 @@
       appContent.querySelector("#appGoSunnah").addEventListener("click", () => openAppMode("sunnah"));
       appContent.querySelector("#appManageAmalan").addEventListener("click", openCustomAmalanModal);
       appContent.querySelector("#appOpenRumah").addEventListener("click", () => openVenueModal("rumah"));
+      appContent.querySelector("#appOpenDoaHarian").addEventListener("click", openDoaHarianModal);
       appContent.querySelector("#appOpenDoa").addEventListener("click", openDoaModal);
       appContent.querySelectorAll("[data-sky-doa]").forEach(b => b.addEventListener("click", openDoaModal));
       appContent.querySelectorAll("[data-ap-sun]").forEach(b => b.addEventListener("click", () => {
@@ -3080,6 +3360,14 @@
             <div style="font-size:0.78em;color:#A9B6D1;margin-top:6px;text-align:right;">— ${ayat.src}</div>
           </div>
 
+          <button type="button" class="lesson-card" id="ilmuOpenDoaHarian" style="border-color:rgba(232,190,94,0.40);background:rgba(232,190,94,0.08);">
+            <div>
+              <div style="font-size:0.92em;font-weight:800;color:#F5D37F;">Doa Sehari-hari (Sunnah)</div>
+              <div style="font-size:0.76em;color:#CBD5EA;">20 doa harian: Arab, Latin, arti &amp; riwayat</div>
+            </div>
+            <span style="font-size:1.25em;color:#F5D37F;">›</span>
+          </button>
+
           <div style="display:flex;justify-content:space-between;align-items:center;margin:4px 2px 0;">
             <strong style="font-size:0.9em;color:#F4F6FA;">Jalur Belajar Singkat</strong>
             <span style="font-size:0.78em;color:#F5D37F;font-weight:700;">${doneLessons}/${LESSONS.length} selesai</span>
@@ -3097,6 +3385,7 @@
             }).join("")}
           </div>
         </div>`;
+      const ilDoaBtn = appContent.querySelector("#ilmuOpenDoaHarian"); if (ilDoaBtn) ilDoaBtn.addEventListener("click", openDoaHarianModal);
       appContent.querySelectorAll("[data-open-lesson]").forEach(b => b.addEventListener("click", () => openLessonModal(b.dataset.openLesson)));
     } else if (appTab === "rekap") {
       const y=state.rekapYear, m=state.rekapMonth, today=getTodayISO(), last=new Date(y,m+1,0).getDate();
